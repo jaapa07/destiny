@@ -1,16 +1,16 @@
 // Conteúdo: mapas, falas, criaturas, itens. Dá para mudar o jogo inteiro por aqui.
 const grass = { k: 'grass', c: '#79b956', side: '#9a6b4c', walk: true }, path = { k: 'path', c: '#dfc08e', side: '#9a6b4c', walk: true };
 const st = { k: 'stone', mat: 's', c: '#a9bcc6', side: '#5d7fa8', walk: true };
-const NAT = {
+export const NAT = {
   '.': { ...grass, h: 0 }, ',': { ...path, h: 0 }, 'f': { ...grass, h: 0, flower: 1 }, 'T': { ...grass, h: 0, prop: 'tree', solid: 1, walk: false },
   'A': { ...grass, h: 1 }, 'a': { ...path, h: 1 }, 'F': { ...grass, h: 1, flower: 1 }, 't': { ...grass, h: 1, prop: 'tree', solid: 1, walk: false },
   'b': { ...grass, h: 1, prop: 'rock', solid: 1, walk: false }, '/': { ...path, h: .5, stair: 1 }, '=': { k: 'wood', c: '#b98150', side: '#7b4a30', walk: true, wood: 1, h: 0 },
 };
-const STONE = {
+export const STONE = {
   's': { ...st, h: 0 }, 'S': { ...st, c: '#c3b6da', h: 1 }, '>': { ...st, h: .5, stair: 2 }, '=': { ...st, c: '#a98fd6', h: 0 },
   'P': { ...st, h: 0, prop: 'pillar', walk: false }, 'W': { ...st, h: 0, prop: 'wall', walk: false },
 };
-const dye = (T, g, w, side) => Object.fromEntries(Object.entries(T).map(([k, t]) => [k, t.k === 'grass' ? { ...t, c: g, side } : t.k === 'path' ? { ...t, c: w, side } : { ...t }]));
+export const dye = (T, g, w, side) => Object.fromEntries(Object.entries(T).map(([k, t]) => [k, t.k === 'grass' ? { ...t, c: g, side } : t.k === 'path' ? { ...t, c: w, side } : { ...t }]));
 const NEVE = dye(NAT, '#ffffff', '#cdd8ec', '#7f8db0'), sand = { k: 'stone', mat: 's', c: '#f0cf94', side: '#b98a58', walk: true, h: 0 };
 const AREIA = { ...dye(NAT, '#f3dfb6', '#fbe9c4', '#c09468'), s: sand, P: { ...sand, prop: 'pillar', walk: false }, W: { ...sand, prop: 'wall', walk: false }, r: { ...sand, c: '#e0a860', rune: 1 } };
 /** onde os bichos aparecem no mapa-múndi; os seis de baixo são chefes opcionais */
@@ -37,7 +37,7 @@ export const MAPS = {
     places: [{ kind: 'vila', x: -23, z: 14.5, r: 3.1, to: 'vila', name: 'Vila do Farol' }, { kind: 'templo', x: 21.5, z: -16, r: 3.2, to: 'santuario', name: 'Santuário da Maré' },
       { kind: 'norte', x: -3, z: -17, r: 1.25, to: 'norte', name: 'Fiorde de Eira', color: '#6fdcff' }, { kind: 'sol', x: 7, z: 16, r: 1.25, to: 'sol', name: 'Vale do Sol Poente', color: '#ffb84a' }],
     mons: MONSMUNDO,
-    things: [{ t: 'chest', x: -9, z: 7, item: ['gelL', 1] }, { t: 'chest', x: 12, z: -1.5, item: ['gelM', 2] }, { t: 'save', x: 17, z: -11.4 }, { t: 'save', x: -5.6, z: -1.6 }, { t: 'chest', x: -1.2, z: -12.4, item: ['gelL', 1] }, { t: 'chest', x: 8.8, z: 12.6, item: ['gelM', 2] }],
+    things: [{ t: 'chest', x: -9, z: 7, item: ['gelL', 1] }, { t: 'chest', x: 12, z: -1.5, item: ['viking', 1] }, { t: 'save', x: 17, z: -11.4 }, { t: 'save', x: -5.6, z: -1.6 }, { t: 'chest', x: -1.2, z: -12.4, item: ['gelL', 1] }, { t: 'chest', x: 8.8, z: 12.6, item: ['gelM', 2] }],
   },
   santuario: {
     name: 'Santuário da Maré', vida: { cardume: [[8, 2.2, 15.5, 2, '#ffb35c', 9], [20, 1.4, 14.6, 2, '#ff8296', 9], [13.5, 3.4, 9, 3.4, '#8fe6ff', 10]] }, look: { amb: '#c3cbe6', caustic: .5, shade: [.86, .88, 1.16], high: [1.03, 1.02, .98], sat: .92, mist: ['#1f78b4', -5, -.8, .5, 2.2], dof: [9, 13, 7, 14, .8, .7] }, music: 'santuario', sky: '#081a3a', hemi: ['#d6e2ff', '#6f5aa6', 1.8], sun: ['#ffeccf', 1.9], sunDir: [-8, 16, 6], depth: 3, tiles: STONE, biome: 'mar', air: 'bolha', arena: 'santuario', tint: '#cfe0ff', water: ['#0a2a5e', '#14508c', '#2f8fc0'], deco: [['naufragio', 6.2, 17.6, .5, 0, 0], ['ossada', 21, 17.8, -.4, 0, 0], ['crystal', 11.4, 16.5, 0, 3], ['crystal', 15.6, 1.5, 0, 6], ['crystal', 11.4, 1.5, 0, 8], ['coral', 6.4, 8.5, 0, '#ff8296'], ['coral', 3.4, 12.4, 0, '#ffb35c'], ['kelp', 11.4, 9.4, 0], ['kelp', 15.5, 13.5, 0], ['kelp', 19.5, 12.4, 0]],
@@ -71,7 +71,7 @@ export const MAPS = {
       '  ..1......,,....2....  ', '  .........,,.........  ', '  .........,,.........  ', ' ..,,,,,,,,,,,,,,,,,,.. ', ' ....B....I,,.......... ', '  ...    ..,,.G.......  ', '  T..    f.,,...n.....  ', '  T.f...f..,,........T  ', '    TT.....,,...$.TT    ', '         ..,,..         ', '           ==           ', '           ==           '],
     marks: {
       K: { t: 'mon', who: 'apofis', boss: 1, foes: ['apofis'], gone: 'sol', under: 's' }, Y: { t: 'gate', flag: 'balanca', under: 's' }, N: { t: 'npc', who: 'anubis', id: 'anubis', under: '.', until: 'anubis' }, B: { t: 'npc', who: 'bastet', id: 'bastet', under: '.' }, I: { t: 'npc', who: 'isis', id: 'isis', under: '.' },
-      m: { t: 'mon', bando: 'areia', under: '.' }, n: { t: 'mon', bando: 'areia', under: '.' }, $: { t: 'chest', item: ['gelL', 2], under: '.' }, G: { t: 'save', under: '.' },
+      m: { t: 'mon', bando: 'areia', under: '.' }, n: { t: 'mon', bando: 'areia', under: '.' }, $: { t: 'chest', item: ['corsario', 1], under: '.' }, G: { t: 'save', under: '.' },
       1: { t: 'house', kind: 'sol', w: 4, d: 3, under: '.' }, 2: { t: 'house', kind: 'sol', w: 4, d: 3, under: '.' },
     },
     deco: [['esfinge', 8.2, 7.4, 0], ['esfinge', 16.4, 7.4, 0], ['obelisk', 9.8, 10.4, 0, 2.6], ['obelisk', 15.6, 9.2, 0, 2.6], ['stall', 5.2, 13, 0], ['crate', 7, 13.2, .3, 1], ['barrel', 3.5, 13.3, 0], ['post', 10.3, 17.2, 0], ['post', 13.8, 17.4, 0], ['bush', 8.6, 15.4, 0, .6, 0], ['bush', 3.8, 16.2, 0, .6, 0], ['boat', 15.4, 21, 1.1, 0, 0], ['colosso', 18.9, 12.6, 0], ['tenda', 4.2, 9.2, 0, '#c9433a'], ['vasos', 7.7, 12.6, 0], ['vasos', 15.5, 13.4, .8], ['vasos', 4.6, 14.9, 2], ['estandarte', 10.4, 7, 0, '#2f7fa8'], ['estandarte', 13.9, 7, 0, '#c9433a'], ['rock', 19.6, 16.6, 0, .6]],
@@ -79,7 +79,7 @@ export const MAPS = {
   },
 };
 /** hp, atk, def, spd, xp, gold | alcance, preparo, altura | jeito de atacar | extras */
-const BICHO = (hp, atk, def, spd, xp, gold, reach, wind, h, kind, mais) => ({ hp, atk, def, spd, xp, gold, reach, wind, h, kind, ...mais });
+export const BICHO = (hp, atk, def, spd, xp, gold, reach, wind, h, kind, mais) => ({ hp, atk, def, spd, xp, gold, reach, wind, h, kind, ...mais });
 export const MONS = {
   gotejo: { name: 'Gotejo', ...BICHO(400, 40, 6, 2.2, 24, 18, 1.5, .55, 1.1, 'hop') },
   azulim: { name: 'Gotejo Azul', ...BICHO(440, 42, 6, 2.1, 26, 20, 1.5, .55, 1.1, 'hop') },
@@ -153,7 +153,7 @@ export const TALK = {
   intro: [['teo', 'O farol... apagou? Em cem anos isso nunca aconteceu.'], ['teo', 'Dona Berê deve estar lá em cima. É melhor eu correr.']],
   bere0: [['bere', 'Téo! A Chama saiu voando da lanterna, como se alguém a chamasse.'], ['teo', 'Quem chama uma chama?'], ['bere', 'Ela é a última brasa do primeiro sol. E se partiu em três centelhas.'], ['bere', 'Uma caiu no gelo dos nórdicos, outra nas areias do Egito. A terceira foi para o Santuário da Maré.'], ['bere', 'Sem a luz do farol, o mar vai subir até cobrir a vila.'], ['iara', 'Eu tenho o mapa dos portais. E um cajado. E pouca paciência.'], ['teo', 'Iara! Você vem junto?'], ['iara', 'Alguém precisa cuidar de você. Vamos pela ponte, ao sul.']],
   bere1: [['bere', 'A ponte fica ao sul, descendo a rua. Na ilha, siga primeiro para o portal azul. Voltem inteiros!']],
-  bereFim: [['teo', 'Dona Berê, trouxemos as três centelhas!'], ['bere', 'Estão mais quentes do que antes. O que vocês viram?'], ['iara', 'Um gigante, uma serpente e um guardião. Só o guardião queria proteger a Chama.'], ['bere', 'Os nórdicos dizem que o lobo Sköll corre atrás do sol. No Egito, é Apófis quem tenta engolir a luz toda noite.'], ['bere', 'Dois povos, a mesma fome. Alguém ainda quer esta Chama. Mas hoje, crianças, hoje temos luz.']],
+  bereFim: [['teo', 'Vó Berê, trouxemos as três centelhas!'], ['bere', 'Estão mais quentes do que antes. O que vocês viram?'], ['iara', 'Um gigante, uma serpente e um guardião. Só o guardião queria proteger a Chama.'], ['bere', 'Os nórdicos dizem que o lobo Sköll corre atrás do sol. No Egito, é Apófis quem tenta engolir a luz toda noite.'], ['bere', 'Dois povos, a mesma fome. Alguém ainda quer esta Chama. Mas hoje, crianças, hoje temos luz.']],
   thor0: [['thor', 'Pelas barbas de Odin! Mjölnir sumiu DE NOVO! Este aqui é emprestado da cozinha.'], ['teo', 'De novo? Isso já aconteceu?'], ['thor', 'O gigante Thrym o roubou uma vez e só devolvia em troca da mão de Freyja. Então eu... coloquei um véu e fui no lugar da noiva.'], ['iara', 'Você se vestiu de noiva?'], ['thor', 'E comi um boi inteiro na festa! Quando trouxeram o martelo, acabou o casamento.'], ['sigrun', 'Desta vez foi Hrym. Ele pegou o martelo e uma centelha que caiu do céu.'], ['teo', 'É da nossa Chama!'], ['sigrun', 'Sou Sigrún, valquíria. Eu escolho quem merece lutar ao meu lado. Hoje, são vocês.']],
   thor1: [['thor', 'Hrym está lá em cima, depois do portão. Loki fica rondando por ali. Não confie nele. Bem... confie um pouco.']],
   thor2: [['thor', 'Mjölnir voltou para casa! Agora, quando vocês fecharem uma sequência, o trovão cai junto.'], ['thor', 'E sobre o véu de noiva... fica entre nós.']],
